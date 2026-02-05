@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khuyến mãi & Ưu đãi - Phone Shop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        gray: { 50: '#f9fafb', 100: '#f3f4f6', 200: '#e5e7eb', 300: '#d1d5db', 400: '#9ca3af', 500: '#6b7280', 600: '#4b5563', 700: '#374151', 800: '#1f2937', 900: '#111827' }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 font-sans antialiased dark:bg-gray-900 dark:text-gray-100 transition-colors duration-300">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm dark:bg-gray-800 dark:border-gray-700">
+        <div class="container mx-auto px-4 h-16 flex items-center justify-between">
+            <a href="../index.html" class="flex items-center text-2xl font-bold text-gray-800 dark:text-white hover:text-blue-600 transition-colors">
+                <i class="fa-solid fa-mobile-screen-button mr-2 text-blue-600"></i>
+                <span>Phone Shop</span>
+            </a>
+
+            <nav class="hidden lg:flex items-center space-x-6 mx-4">
+                <a href="../index.html" class="font-medium text-gray-700 hover:text-blue-600 dark:text-gray-200 dark:hover:text-blue-400 transition-colors" data-lang="nav_home">Trang chủ</a>
+                <a href="products.html" class="font-medium text-gray-700 hover:text-blue-600 dark:text-gray-200 dark:hover:text-blue-400 transition-colors" data-lang="nav_products">Sản phẩm</a>
+                <a href="promotions.html" class="font-medium text-blue-600 dark:text-blue-400 transition-colors" data-lang="nav_promos">Khuyến mãi</a>
+                <a href="services.html" class="font-medium text-gray-700 hover:text-blue-600 dark:text-gray-200 dark:hover:text-blue-400 transition-colors" data-lang="nav_services">Dịch vụ</a>
+            </nav>
+
+            <div class="flex items-center space-x-4">
+                <button id="theme-toggle" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 p-2 rounded-full">
+                    <i class="fa-solid fa-moon text-xl"></i>
+                </button>
+                
+                <!-- Language Selector -->
+                <div class="relative">
+                    <button id="lang-btn" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors focus:outline-none flex items-center p-2 rounded-full">
+                        <i class="fa-solid fa-earth-americas text-xl"></i>
+                    </button>
+                    <div id="lang-dropdown" class="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-md shadow-lg hidden z-50">
+                        <a href="javascript:void(0)" onclick="setLanguage('vi')" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-600">Tiếng Việt</a>
+                        <a href="javascript:void(0)" onclick="setLanguage('en')" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-600">English</a>
+                        <a href="javascript:void(0)" onclick="setLanguage('zh')" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-600">中文 (Tiếng Trung)</a>
+                        <a href="javascript:void(0)" onclick="setLanguage('ko')" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-600">한국어 (Tiếng Hàn)</a>
+                        <a href="javascript:void(0)" onclick="setLanguage('ja')" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-600">日本語 (Tiếng Nhật)</a>
+                        <a href="javascript:void(0)" onclick="setLanguage('ru')" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-600">Русский (Tiếng Nga)</a>
+                    </div>
+                </div>
+
+                <a href="cart.html" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 p-2 rounded-full relative">
+                    <i class="fa-solid fa-cart-shopping text-xl"></i>
+                    <span class="absolute top-0 right-0 inline-flex items-center justify-center px-1.5 py-0.5 text-xs font-bold leading-none text-white transform translate-x-1/4 -translate-y-1/4 bg-red-500 rounded-full hidden">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Banner -->
+        <div class="relative bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl p-8 mb-10 text-white shadow-lg overflow-hidden">
+            <div class="relative z-10 max-w-2xl">
+                <h1 class="text-3xl md:text-4xl font-bold mb-4" data-lang="promo_title">Săn Deal Hot - Nhận Quà Khủng</h1>
+                <p class="text-lg opacity-90 mb-6" data-lang="promo_desc">Tổng hợp các chương trình khuyến mãi, mã giảm giá và Flash Sale đang diễn ra tại Phone Shop.</p>
+            </div>
+            <div class="absolute right-0 top-0 bottom-0 w-1/3 bg-white/10 transform skew-x-12 translate-x-10"></div>
+            <i class="fa-solid fa-gift absolute right-10 bottom-5 text-9xl text-white/20"></i>
+        </div>
+
+        <!-- Flash Sale Section -->
+        <section id="flash-sale-section" class="mb-12 hidden">
+            <div class="flex items-center mb-6">
+                <i class="fa-solid fa-bolt text-yellow-500 text-2xl mr-3 animate-pulse"></i>
+                <h2 class="text-2xl font-bold text-gray-800 dark:text-white uppercase italic" data-lang="flash_sale">Flash Sale Đang Diễn Ra</h2>
+                <div class="ml-auto flex items-center space-x-2 text-red-600 font-bold bg-red-100 px-3 py-1 rounded-full">
+                    <span data-lang="ending_in">Kết thúc trong:</span>
+                    <span id="countdown-timer">00:00:00</span>
+                </div>
+            </div>
+            
+            <div id="flash-sale-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- JS Render Flash Sale Items -->
+            </div>
+        </section>
+
+        <!-- Vouchers Section -->
+        <section>
+            <h2 class="text-2xl font-bold text-gray-800 dark:text-white mb-6 flex items-center">
+                <i class="fa-solid fa-ticket text-blue-600 mr-3"></i>
+                <span data-lang="voucher_list">Kho Mã Giảm Giá</span>
+            </h2>
+
+            <div id="voucher-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- JS Render Vouchers -->
+            </div>
+            
+            <div id="empty-vouchers" class="hidden text-center py-10 text-gray-500 dark:text-gray-400">
+                <i class="fa-regular fa-folder-open text-4xl mb-2"></i>
+                <p data-lang="no_vouchers">Hiện chưa có mã giảm giá nào.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 mt-12 pt-10 pb-6">
+        <div class="container mx-auto px-4">
+            <div class="text-center text-sm text-gray-500 dark:text-gray-400" data-lang="footer_desc">
+                &copy; 2024 Phone Shop. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/promotions.js"></script>
+</body>
+</html>

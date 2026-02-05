@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết sản phẩm - Phone Shop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        gray: { 50: '#f9fafb', 100: '#f3f4f6', 200: '#e5e7eb', 300: '#d1d5db', 400: '#9ca3af', 500: '#6b7280', 600: '#4b5563', 700: '#374151', 800: '#1f2937', 900: '#111827' }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 font-sans antialiased dark:bg-gray-900 dark:text-gray-100 transition-colors duration-300">
+
+    <!-- Header (Giống trang chủ) -->
+    <header class="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm dark:bg-gray-800 dark:border-gray-700">
+        <div class="container mx-auto px-4 h-16 flex items-center justify-between">
+            <a href="../index.html" class="flex items-center text-2xl font-bold text-gray-800 dark:text-white hover:text-blue-600 transition-colors">
+                <i class="fa-solid fa-mobile-screen-button mr-2 text-blue-600"></i>
+                <span>Phone Shop</span>
+            </a>
+
+            <nav class="hidden lg:flex items-center space-x-6 mx-4">
+                <a href="../index.html" class="font-medium text-gray-700 hover:text-blue-600 dark:text-gray-200 dark:hover:text-blue-400 transition-colors" data-lang="nav_home">Trang chủ</a>
+                <a href="products.html" class="font-medium text-gray-700 hover:text-blue-600 dark:text-gray-200 dark:hover:text-blue-400 transition-colors" data-lang="nav_products">Sản phẩm</a>
+                <a href="promotions.html" class="font-medium text-gray-700 hover:text-blue-600 dark:text-gray-200 dark:hover:text-blue-400 transition-colors" data-lang="nav_promos">Khuyến mãi</a>
+                <a href="services.html" class="font-medium text-gray-700 hover:text-blue-600 dark:text-gray-200 dark:hover:text-blue-400 transition-colors" data-lang="nav_services">Dịch vụ</a>
+            </nav>
+
+            <div class="flex items-center space-x-4">
+                <button id="theme-toggle" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 p-2 rounded-full">
+                    <i class="fa-solid fa-moon text-xl"></i>
+                </button>
+                <a href="cart.html" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 p-2 rounded-full relative">
+                    <i class="fa-solid fa-cart-shopping text-xl"></i>
+                    <span class="absolute top-0 right-0 inline-flex items-center justify-center px-1.5 py-0.5 text-xs font-bold leading-none text-white transform translate-x-1/4 -translate-y-1/4 bg-red-500 rounded-full hidden">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Breadcrumb -->
+        <nav class="text-sm text-gray-500 dark:text-gray-400 mb-6">
+            <a href="../index.html" class="hover:text-blue-600" data-lang="home">Trang chủ</a>
+            <span class="mx-2">/</span>
+            <span id="breadcrumb-name" class="text-gray-800 dark:text-gray-200 font-medium">Sản phẩm</span>
+        </nav>
+
+        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 p-6 md:p-8">
+                
+                <!-- Left: Image Gallery -->
+                <div class="space-y-4">
+                    <div class="h-[400px] bg-gray-100 dark:bg-gray-700 rounded-xl flex items-center justify-center overflow-hidden border border-gray-200 dark:border-gray-600 relative">
+                        <img id="main-image" src="" alt="Product Image" class="w-full h-full object-contain p-6 transition-transform duration-500 hover:scale-105">
+                        <span id="product-discount-badge" class="absolute top-4 left-4 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded hidden"></span>
+                    </div>
+                    <!-- Thumbnails -->
+                    <div id="thumbnail-container" class="flex space-x-3 overflow-x-auto pb-2">
+                        <!-- JS Render Thumbnails -->
+                    </div>
+                </div>
+
+                <!-- Right: Product Info -->
+                <div class="flex flex-col">
+                    <h1 id="product-name" class="text-3xl font-bold text-gray-900 dark:text-white mb-2">Tên sản phẩm</h1>
+                    
+                    <div class="flex items-center mb-4 space-x-4">
+                        <div id="product-rating-container" class="text-yellow-400 text-sm flex items-center">
+                            <!-- JS Render Stars -->
+                        </div>
+                        <span class="text-gray-400">|</span>
+                        <span class="text-gray-500 dark:text-gray-400 text-sm"><span data-lang="sold">Đã bán</span> 1.2k</span>
+                    </div>
+
+                    <div class="mb-6">
+                        <span id="product-price" class="text-3xl font-bold text-blue-600">0đ</span>
+                        <span id="product-original-price" class="text-gray-400 line-through ml-3 text-lg hidden"></span>
+                    </div>
+
+                    <!-- Color Selection -->
+                    <div class="mb-6">
+                        <h3 class="text-sm font-medium text-gray-900 dark:text-white mb-3"><span data-lang="color">Màu sắc</span>: <span id="selected-color-name" class="font-normal text-gray-500"></span></h3>
+                        <div id="color-options" class="flex flex-wrap gap-3">
+                            <!-- JS Render Colors -->
+                        </div>
+                    </div>
+
+                    <!-- Description Short -->
+                    <div class="mb-6">
+                        <h3 class="text-sm font-medium text-gray-900 dark:text-white mb-2" data-lang="desc_short">Mô tả ngắn:</h3>
+                        <p id="product-desc" class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed"></p>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="mt-auto flex space-x-4">
+                        <div class="flex items-center border border-gray-300 dark:border-gray-600 rounded-lg">
+                            <button id="btn-decrease-qty" class="px-3 py-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-l-lg">-</button>
+                            <input type="text" id="product-qty" value="1" class="w-12 text-center bg-transparent border-none focus:ring-0 text-gray-800 dark:text-white font-medium" readonly>
+                            <button id="btn-increase-qty" class="px-3 py-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-r-lg">+</button>
+                        </div>
+                        <button onclick="addToCart()" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-xl shadow-lg shadow-blue-500/30 transition-all transform hover:-translate-y-0.5">
+                            <i class="fa-solid fa-cart-plus mr-2"></i> <span data-lang="add_to_cart">Thêm vào giỏ</span>
+                        </button>
+                        <button class="flex-1 bg-red-500 hover:bg-red-600 text-white font-bold py-3 px-6 rounded-xl shadow-lg shadow-red-500/30 transition-all transform hover:-translate-y-0.5">
+                            <span data-lang="buy_now">Mua ngay</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Specs & Reviews Section -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 border-t border-gray-200 dark:border-gray-700 p-6 md:p-8 bg-gray-50 dark:bg-gray-900/50">
+                <!-- Specs -->
+                <div class="lg:col-span-2">
+                    <h2 class="text-xl font-bold text-gray-800 dark:text-white mb-4" data-lang="specs">Thông số kỹ thuật</h2>
+                    <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 shadow-sm">
+                        <pre id="product-specs" class="whitespace-pre-line font-sans text-gray-600 dark:text-gray-300 text-sm leading-7"></pre>
+                    </div>
+                </div>
+
+                <!-- Reviews -->
+                <div>
+                    <h2 class="text-xl font-bold text-gray-800 dark:text-white mb-4" data-lang="reviews">Đánh giá & Bình luận</h2>
+                    <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 shadow-sm">
+                        <!-- Review Form -->
+                        <div class="mb-6 border-b border-gray-200 dark:border-gray-700 pb-6">
+                            <h3 class="text-sm font-bold text-gray-700 dark:text-gray-200 mb-2" data-lang="write_review">Viết đánh giá của bạn</h3>
+                            <div id="user-rating-stars" class="flex items-center mb-3 text-lg cursor-pointer space-x-1">
+                                <!-- JS Render Interactive Stars -->
+                            </div>
+                            <textarea id="review-comment" rows="3" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-white text-sm mb-2" placeholder="Chia sẻ cảm nhận của bạn..." data-lang-placeholder="review_placeholder"></textarea>
+                            <button onclick="submitReview()" class="w-full bg-blue-600 text-white py-2 rounded-md text-sm font-bold hover:bg-blue-700 transition-colors" data-lang="submit_review">Gửi đánh giá</button>
+                        </div>
+                        
+                        <!-- Review List -->
+                        <div id="reviews-list" class="max-h-80 overflow-y-auto pr-2">
+                            <!-- JS Render Reviews -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Related Products -->
+        <div class="mt-12">
+            <h2 class="text-2xl font-bold text-gray-800 dark:text-white mb-6" data-lang="related_products">Sản phẩm liên quan</h2>
+            <div id="related-products-list" class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <!-- JS Render Related Products -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 mt-12 pt-10 pb-6">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="text-lg font-bold text-gray-800 dark:text-white mb-4 flex items-center">
+                        <i class="fa-solid fa-mobile-screen-button mr-2 text-blue-600"></i> Phone Shop
+                    </h3>
+                    <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed" data-lang="footer_desc">
+                        Hệ thống bán lẻ điện thoại, máy tính bảng, laptop chính hãng với giá tốt nhất và dịch vụ chuyên nghiệp.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-gray-800 dark:text-white mb-4" data-lang="footer_about">Về chúng tôi</h4>
+                    <ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400">
+                        <li><a href="about.html" class="hover:text-blue-600" data-lang="footer_about_us">Giới thiệu</a></li>
+                        <li><a href="careers.html" class="hover:text-blue-600" data-lang="footer_careers">Tuyển dụng</a></li>
+                        <li><a href="news.html" class="hover:text-blue-600" data-lang="footer_news">Tin tức</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-gray-800 dark:text-white mb-4" data-lang="footer_support">Hỗ trợ khách hàng</h4>
+                    <ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400">
+                        <li><a href="guide.html" class="hover:text-blue-600" data-lang="footer_guide">Hướng dẫn mua hàng</a></li>
+                        <li><a href="warranty.html" class="hover:text-blue-600" data-lang="footer_warranty">Chính sách bảo hành</a></li>
+                        <li><a href="tracking.html" class="hover:text-blue-600" data-lang="footer_tracking">Tra cứu đơn hàng</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-gray-800 dark:text-white mb-4" data-lang="footer_contact">Liên hệ</h4>
+                    <ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400">
+                        <li><i class="fa-solid fa-location-dot mr-2"></i> <span data-lang="footer_address">123 Đường ABC, TP.HCM</span></li>
+                        <li><i class="fa-solid fa-phone mr-2"></i> 1900 1234</li>
+                        <li><i class="fa-solid fa-envelope mr-2"></i> support@phoneshop.com</li>
+                    </ul>
+                    <div class="mt-4 flex space-x-3">
+                        <a href="#" class="w-8 h-8 flex items-center justify-center rounded-full bg-blue-600 text-white hover:bg-blue-700"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-8 h-8 flex items-center justify-center rounded-full bg-red-500 text-white hover:bg-red-600"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#" class="w-8 h-8 flex items-center justify-center rounded-full bg-black text-white hover:bg-gray-800"><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-200 dark:border-gray-700 pt-6 text-center text-sm text-gray-500 dark:text-gray-400">
+                &copy; 2024 Phone Shop. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/product-detail.js"></script>
+</body>
+</html>

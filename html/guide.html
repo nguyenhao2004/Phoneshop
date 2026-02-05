@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hướng dẫn mua hàng - Phone Shop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        gray: { 50: '#f9fafb', 100: '#f3f4f6', 200: '#e5e7eb', 300: '#d1d5db', 400: '#9ca3af', 500: '#6b7280', 600: '#4b5563', 700: '#374151', 800: '#1f2937', 900: '#111827' }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 font-sans antialiased dark:bg-gray-900 dark:text-gray-100 transition-colors duration-300">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm dark:bg-gray-800 dark:border-gray-700">
+        <div class="container mx-auto px-4 h-16 flex items-center justify-between">
+            <a href="../index.html" class="flex items-center text-2xl font-bold text-gray-800 dark:text-white hover:text-blue-600 transition-colors">
+                <i class="fa-solid fa-mobile-screen-button mr-2 text-blue-600"></i>
+                <span>Phone Shop</span>
+            </a>
+
+            <nav class="hidden lg:flex items-center space-x-6 mx-4">
+                <a href="../index.html" class="font-medium text-gray-700 hover:text-blue-600 dark:text-gray-200 dark:hover:text-blue-400 transition-colors" data-lang="nav_home">Trang chủ</a>
+                <a href="products.html" class="font-medium text-gray-700 hover:text-blue-600 dark:text-gray-200 dark:hover:text-blue-400 transition-colors" data-lang="nav_products">Sản phẩm</a>
+                <a href="promotions.html" class="font-medium text-gray-700 hover:text-blue-600 dark:text-gray-200 dark:hover:text-blue-400 transition-colors" data-lang="nav_promos">Khuyến mãi</a>
+                <a href="services.html" class="font-medium text-gray-700 hover:text-blue-600 dark:text-gray-200 dark:hover:text-blue-400 transition-colors" data-lang="nav_services">Dịch vụ</a>
+            </nav>
+
+            <div class="flex items-center space-x-4">
+                <button id="theme-toggle" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 p-2 rounded-full">
+                    <i class="fa-solid fa-moon text-xl"></i>
+                </button>
+                
+                <!-- Language Selector -->
+                <div class="relative">
+                    <button id="lang-btn" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors focus:outline-none flex items-center p-2 rounded-full">
+                        <i class="fa-solid fa-earth-americas text-xl"></i>
+                    </button>
+                    <div id="lang-dropdown" class="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-md shadow-lg hidden z-50">
+                        <a href="javascript:void(0)" onclick="setLanguage('vi')" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-600">Tiếng Việt</a>
+                        <a href="javascript:void(0)" onclick="setLanguage('en')" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-600">English</a>
+                        <a href="javascript:void(0)" onclick="setLanguage('zh')" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-600">中文 (Tiếng Trung)</a>
+                        <a href="javascript:void(0)" onclick="setLanguage('ko')" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-600">한국어 (Tiếng Hàn)</a>
+                        <a href="javascript:void(0)" onclick="setLanguage('ja')" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-600">日本語 (Tiếng Nhật)</a>
+                        <a href="javascript:void(0)" onclick="setLanguage('ru')" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-600">Русский (Tiếng Nga)</a>
+                    </div>
+                </div>
+
+                <a href="cart.html" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 p-2 rounded-full relative">
+                    <i class="fa-solid fa-cart-shopping text-xl"></i>
+                    <span class="absolute top-0 right-0 inline-flex items-center justify-center px-1.5 py-0.5 text-xs font-bold leading-none text-white transform translate-x-1/4 -translate-y-1/4 bg-red-500 rounded-full hidden">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-12">
+        <h1 class="text-3xl md:text-4xl font-bold text-gray-800 dark:text-white mb-12 text-center" data-lang="guide_title">Hướng dẫn mua hàng</h1>
+        
+        <div class="max-w-4xl mx-auto space-y-16">
+            <!-- Step 1 -->
+            <div class="flex flex-col md:flex-row items-center gap-8 group">
+                <div class="w-full md:w-1/2 text-center md:text-left">
+                    <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 text-2xl font-bold mb-4 group-hover:scale-110 transition-transform">1</div>
+                    <h2 class="text-2xl font-bold text-gray-800 dark:text-white mb-3" data-lang="step1_title">Tìm kiếm sản phẩm</h2>
+                    <p class="text-gray-600 dark:text-gray-400 leading-relaxed" data-lang="step1_desc">Sử dụng thanh tìm kiếm hoặc duyệt qua các danh mục để tìm sản phẩm bạn mong muốn. Bạn có thể lọc theo giá, thương hiệu để tìm nhanh hơn.</p>
+                </div>
+                <div class="w-full md:w-1/2 bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 flex justify-center">
+                    <i class="fa-solid fa-magnifying-glass text-6xl text-gray-300 dark:text-gray-600"></i>
+                </div>
+            </div>
+
+            <!-- Step 2 -->
+             <div class="flex flex-col md:flex-row-reverse items-center gap-8 group">
+                <div class="w-full md:w-1/2 text-center md:text-left">
+                    <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 text-2xl font-bold mb-4 group-hover:scale-110 transition-transform">2</div>
+                    <h2 class="text-2xl font-bold text-gray-800 dark:text-white mb-3" data-lang="step2_title">Thêm vào giỏ hàng</h2>
+                    <p class="text-gray-600 dark:text-gray-400 leading-relaxed" data-lang="step2_desc">Tại trang chi tiết sản phẩm, chọn màu sắc, số lượng và nhấn nút "Thêm vào giỏ" để tiếp tục mua sắm hoặc "Mua ngay" để thanh toán.</p>
+                </div>
+                <div class="w-full md:w-1/2 bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 flex justify-center">
+                    <i class="fa-solid fa-cart-plus text-6xl text-gray-300 dark:text-gray-600"></i>
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="flex flex-col md:flex-row items-center gap-8 group">
+                <div class="w-full md:w-1/2 text-center md:text-left">
+                    <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 text-2xl font-bold mb-4 group-hover:scale-110 transition-transform">3</div>
+                    <h2 class="text-2xl font-bold text-gray-800 dark:text-white mb-3" data-lang="step3_title">Kiểm tra giỏ hàng</h2>
+                    <p class="text-gray-600 dark:text-gray-400 leading-relaxed" data-lang="step3_desc">Kiểm tra lại các sản phẩm trong giỏ hàng. Tại đây bạn có thể điều chỉnh số lượng hoặc xóa sản phẩm. Nhập mã giảm giá (nếu có).</p>
+                </div>
+                <div class="w-full md:w-1/2 bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 flex justify-center">
+                    <i class="fa-solid fa-list-check text-6xl text-gray-300 dark:text-gray-600"></i>
+                </div>
+            </div>
+
+            <!-- Step 4 -->
+             <div class="flex flex-col md:flex-row-reverse items-center gap-8 group">
+                <div class="w-full md:w-1/2 text-center md:text-left">
+                    <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 text-2xl font-bold mb-4 group-hover:scale-110 transition-transform">4</div>
+                    <h2 class="text-2xl font-bold text-gray-800 dark:text-white mb-3" data-lang="step4_title">Thanh toán & Giao hàng</h2>
+                    <p class="text-gray-600 dark:text-gray-400 leading-relaxed" data-lang="step4_desc">Điền đầy đủ thông tin giao hàng, chọn phương thức thanh toán (COD, Chuyển khoản, Ví điện tử) và hoàn tất đơn hàng.</p>
+                </div>
+                <div class="w-full md:w-1/2 bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 flex justify-center">
+                    <i class="fa-regular fa-credit-card text-6xl text-gray-300 dark:text-gray-600"></i>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-16">
+            <a href="../index.html" class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-full shadow-lg transition-all transform hover:-translate-y-1" data-lang="start_shopping">Bắt đầu mua sắm ngay</a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 mt-12 pt-10 pb-6">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="text-lg font-bold text-gray-800 dark:text-white mb-4 flex items-center">
+                        <i class="fa-solid fa-mobile-screen-button mr-2 text-blue-600"></i> Phone Shop
+                    </h3>
+                    <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed" data-lang="footer_desc">
+                        Hệ thống bán lẻ điện thoại, máy tính bảng, laptop chính hãng với giá tốt nhất và dịch vụ chuyên nghiệp.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-gray-800 dark:text-white mb-4" data-lang="footer_about">Về chúng tôi</h4>
+                    <ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400">
+                        <li><a href="about.html" class="hover:text-blue-600" data-lang="footer_about_us">Giới thiệu</a></li>
+                        <li><a href="careers.html" class="hover:text-blue-600" data-lang="footer_careers">Tuyển dụng</a></li>
+                        <li><a href="news.html" class="hover:text-blue-600" data-lang="footer_news">Tin tức</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-gray-800 dark:text-white mb-4" data-lang="footer_support">Hỗ trợ khách hàng</h4>
+                    <ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400">
+                        <li><a href="guide.html" class="hover:text-blue-600 font-medium text-blue-600" data-lang="footer_guide">Hướng dẫn mua hàng</a></li>
+                        <li><a href="warranty.html" class="hover:text-blue-600" data-lang="footer_warranty">Chính sách bảo hành</a></li>
+                        <li><a href="tracking.html" class="hover:text-blue-600" data-lang="footer_tracking">Tra cứu đơn hàng</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-gray-800 dark:text-white mb-4" data-lang="footer_contact">Liên hệ</h4>
+                    <ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400">
+                        <li><i class="fa-solid fa-location-dot mr-2"></i> <span data-lang="footer_address">123 Đường ABC, TP.HCM</span></li>
+                        <li><i class="fa-solid fa-phone mr-2"></i> 1900 1234</li>
+                        <li><i class="fa-solid fa-envelope mr-2"></i> support@phoneshop.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-200 dark:border-gray-700 pt-6 text-center text-sm text-gray-500 dark:text-gray-400">
+                &copy; 2024 Phone Shop. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/guide.js"></script>
+</body>
+</html>

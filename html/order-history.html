@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lịch sử đơn hàng - Phone Shop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        gray: { 50: '#f9fafb', 100: '#f3f4f6', 200: '#e5e7eb', 300: '#d1d5db', 400: '#9ca3af', 500: '#6b7280', 600: '#4b5563', 700: '#374151', 800: '#1f2937', 900: '#111827' }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 font-sans antialiased dark:bg-gray-900 dark:text-gray-100 transition-colors duration-300 min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm dark:bg-gray-800 dark:border-gray-700">
+        <div class="container mx-auto px-4 h-16 flex items-center justify-between">
+            <a href="../index.html" class="flex items-center text-2xl font-bold text-gray-800 dark:text-white hover:text-blue-600 transition-colors">
+                <i class="fa-solid fa-arrow-left mr-2"></i>
+                <span data-lang="back_home">Trang chủ</span>
+            </a>
+            <div class="text-xl font-bold text-gray-800 dark:text-white uppercase tracking-wide hidden md:block" data-lang="page_title">Lịch sử đơn hàng</div>
+            <div class="flex items-center space-x-4">
+                <button id="theme-toggle" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 p-2 rounded-full">
+                    <i class="fa-solid fa-moon text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8 flex-1">
+        <div id="orders-container" class="max-w-4xl mx-auto space-y-6">
+            <!-- JS sẽ render danh sách đơn hàng tại đây -->
+        </div>
+        
+        <!-- Empty State (Hidden by default) -->
+        <div id="empty-orders" class="hidden text-center py-16">
+            <div class="w-24 h-24 bg-gray-100 dark:bg-gray-800 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fa-solid fa-box-open text-4xl text-gray-400"></i>
+            </div>
+            <h2 class="text-xl font-bold text-gray-800 dark:text-white mb-2" data-lang="no_orders">Bạn chưa có đơn hàng nào.</h2>
+            <a href="../index.html" class="text-blue-600 hover:underline" data-lang="shop_now">Mua sắm ngay</a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 py-6 text-center text-sm text-gray-500 dark:text-gray-400 mt-auto">
+        <span data-lang="footer_desc">&copy; 2024 Phone Shop. All rights reserved.</span>
+    </footer>
+
+    <script src="../js/order-history.js"></script>
+</body>
+</html>

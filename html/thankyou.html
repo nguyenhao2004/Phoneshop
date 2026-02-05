@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cảm ơn - Phone Shop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        gray: { 50: '#f9fafb', 100: '#f3f4f6', 200: '#e5e7eb', 300: '#d1d5db', 400: '#9ca3af', 500: '#6b7280', 600: '#4b5563', 700: '#374151', 800: '#1f2937', 900: '#111827' }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 font-sans antialiased dark:bg-gray-900 dark:text-gray-100 transition-colors duration-300 flex flex-col min-h-screen">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm dark:bg-gray-800 dark:border-gray-700">
+        <div class="container mx-auto px-4 h-16 flex items-center justify-between">
+            <a href="../index.html" class="flex items-center text-2xl font-bold text-gray-800 dark:text-white hover:text-blue-600 transition-colors">
+                <i class="fa-solid fa-mobile-screen-button mr-2 text-blue-600"></i>
+                <span>Phone Shop</span>
+            </a>
+            <div class="flex items-center space-x-4">
+                <button id="theme-toggle" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 p-2 rounded-full">
+                    <i class="fa-solid fa-moon text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-16 flex-1 flex items-center justify-center">
+        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 p-8 md:p-12 max-w-lg w-full text-center">
+            <div class="w-20 h-20 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mx-auto mb-6 animate-bounce">
+                <i class="fa-solid fa-check text-4xl text-green-600 dark:text-green-400"></i>
+            </div>
+            
+            <h1 class="text-3xl font-bold text-gray-900 dark:text-white mb-4" data-lang="thank_you_title">Cảm ơn bạn đã đặt hàng!</h1>
+            <p class="text-gray-600 dark:text-gray-300 mb-8" data-lang="thank_you_desc">Đơn hàng của bạn đã được tiếp nhận và đang được xử lý. Chúng tôi sẽ liên hệ với bạn sớm nhất.</p>
+            
+            <div class="space-y-4">
+                <a href="../index.html" class="block w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl transition-all shadow-lg shadow-blue-500/30 transform hover:-translate-y-0.5">
+                    <span data-lang="continue_shopping">Tiếp tục mua sắm</span>
+                </a>
+                <button onclick="viewOrder()" class="block w-full bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 font-medium py-3 rounded-xl hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors">
+                    <span data-lang="view_order">Xem đơn hàng</span>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 py-6 text-center text-sm text-gray-500 dark:text-gray-400">
+        <span data-lang="footer_desc">&copy; 2024 Phone Shop. All rights reserved.</span>
+    </footer>
+
+    <!-- Order Details Modal -->
+    <div id="order-modal" class="fixed inset-0 hidden z-50 flex items-center justify-center overflow-y-auto">
+        <div class="absolute inset-0 bg-gray-900 bg-opacity-50 transition-opacity" onclick="closeOrderModal()"></div>
+        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-xl w-full max-w-2xl mx-4 transform transition-all relative z-10 my-8">
+            <div class="flex justify-between items-center p-5 border-b border-gray-200 dark:border-gray-700">
+                <h3 class="text-lg font-bold text-gray-800 dark:text-white" data-lang="order_details">Chi tiết đơn hàng</h3>
+                <button onclick="closeOrderModal()" class="text-gray-400 hover:text-gray-600 focus:outline-none">
+                    <i class="fa-solid fa-times text-xl"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-6 max-h-[70vh] overflow-y-auto custom-scrollbar">
+                <!-- Order Info -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                    <div>
+                        <p class="text-gray-500 dark:text-gray-400" data-lang="order_id">Mã đơn hàng</p>
+                        <p class="font-bold text-gray-800 dark:text-white" id="modal-order-id">#ORD-000000</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-500 dark:text-gray-400" data-lang="order_date">Ngày đặt</p>
+                        <p class="font-bold text-gray-800 dark:text-white" id="modal-order-date">01/01/2024</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-500 dark:text-gray-400" data-lang="order_status">Trạng thái</p>
+                        <span id="modal-order-status" class="px-2 py-1 rounded-full text-xs font-bold bg-yellow-100 text-yellow-800">Pending</span>
+                    </div>
+                    <div>
+                        <p class="text-gray-500 dark:text-gray-400" data-lang="payment_method">Phương thức thanh toán</p>
+                        <p class="font-bold text-gray-800 dark:text-white" id="modal-order-payment">COD</p>
+                    </div>
+                </div>
+
+                <!-- Customer Info -->
+                <div class="border-t border-gray-200 dark:border-gray-700 pt-4">
+                    <h4 class="font-bold text-gray-800 dark:text-white mb-2" data-lang="customer_info">Thông tin khách hàng</h4>
+                    <p class="text-sm text-gray-600 dark:text-gray-300"><span id="modal-customer-name"></span> - <span id="modal-customer-phone"></span></p>
+                    <p class="text-sm text-gray-600 dark:text-gray-300" id="modal-customer-address"></p>
+                </div>
+
+                <!-- Items -->
+                <div class="border-t border-gray-200 dark:border-gray-700 pt-4">
+                    <h4 class="font-bold text-gray-800 dark:text-white mb-2" data-lang="items">Sản phẩm</h4>
+                    <div id="modal-order-items" class="space-y-3">
+                        <!-- JS Render -->
+                    </div>
+                </div>
+                
+                <!-- Total -->
+                <div class="border-t border-gray-200 dark:border-gray-700 pt-4 flex justify-between items-center">
+                    <span class="font-bold text-gray-800 dark:text-white" data-lang="total">Tổng cộng</span>
+                    <span class="text-xl font-bold text-blue-600" id="modal-order-total">0đ</span>
+                </div>
+            </div>
+            <div class="p-4 border-t border-gray-200 dark:border-gray-700 text-right">
+                <button onclick="closeOrderModal()" class="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors font-medium" data-lang="close">Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/thankyou.js"></script>
+</body>
+</html>

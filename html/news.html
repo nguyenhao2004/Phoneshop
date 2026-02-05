@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tin tức - Phone Shop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        gray: { 50: '#f9fafb', 100: '#f3f4f6', 200: '#e5e7eb', 300: '#d1d5db', 400: '#9ca3af', 500: '#6b7280', 600: '#4b5563', 700: '#374151', 800: '#1f2937', 900: '#111827' }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 font-sans antialiased dark:bg-gray-900 dark:text-gray-100 transition-colors duration-300">
+
+    <!-- Header (Giản lược) -->
+    <header class="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm dark:bg-gray-800 dark:border-gray-700">
+        <div class="container mx-auto px-4 h-16 flex items-center justify-between">
+            <a href="../index.html" class="flex items-center text-2xl font-bold text-gray-800 dark:text-white hover:text-blue-600 transition-colors">
+                <i class="fa-solid fa-mobile-screen-button mr-2 text-blue-600"></i>
+                <span>Phone Shop</span>
+            </a>
+            <nav class="hidden lg:flex items-center space-x-6">
+                <a href="../index.html" class="font-medium text-gray-700 hover:text-blue-600 dark:text-gray-200 dark:hover:text-blue-400">Trang chủ</a>
+                <a href="products.html" class="font-medium text-gray-700 hover:text-blue-600 dark:text-gray-200 dark:hover:text-blue-400">Sản phẩm</a>
+                <a href="news.html" class="font-medium text-blue-600 dark:text-blue-400">Tin tức</a>
+            </nav>
+            <div class="flex items-center space-x-4">
+                <button id="theme-toggle" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700">
+                    <i class="fa-solid fa-moon text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <div class="text-center mb-10">
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-800 dark:text-white mb-4">Tin Tức Công Nghệ</h1>
+            <p class="text-gray-500 dark:text-gray-400">Cập nhật những xu hướng và thông tin mới nhất.</p>
+        </div>
+
+        <div id="news-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- JS sẽ render tin tức vào đây -->
+        </div>
+    </main>
+
+    <!-- Footer (Giản lược) -->
+    <footer class="bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 mt-12 pt-10 pb-6">
+        <div class="container mx-auto px-4 text-center text-gray-500 dark:text-gray-400">
+            &copy; 2024 Phone Shop. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="../js/news.js"></script>
+    <script>
+        // Theme Toggle Logic (Inline for simplicity or reuse from home.js)
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const htmlElement = document.documentElement;
+        if (localStorage.getItem('shop_theme') === 'dark') {
+            htmlElement.classList.add('dark');
+            if(themeToggleBtn) themeToggleBtn.querySelector('i').classList.replace('fa-moon', 'fa-sun');
+        }
+        if(themeToggleBtn) {
+            themeToggleBtn.addEventListener('click', () => {
+                htmlElement.classList.toggle('dark');
+                const isDark = htmlElement.classList.contains('dark');
+                localStorage.setItem('shop_theme', isDark ? 'dark' : 'light');
+                themeToggleBtn.querySelector('i').classList.toggle('fa-moon');
+                themeToggleBtn.querySelector('i').classList.toggle('fa-sun');
+            });
+        }
+    </script>
+</body>
+</html>

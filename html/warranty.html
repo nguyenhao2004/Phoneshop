@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chính sách bảo hành - Phone Shop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        gray: { 50: '#f9fafb', 100: '#f3f4f6', 200: '#e5e7eb', 300: '#d1d5db', 400: '#9ca3af', 500: '#6b7280', 600: '#4b5563', 700: '#374151', 800: '#1f2937', 900: '#111827' }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 font-sans antialiased dark:bg-gray-900 dark:text-gray-100 transition-colors duration-300">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm dark:bg-gray-800 dark:border-gray-700">
+        <div class="container mx-auto px-4 h-16 flex items-center justify-between">
+            <a href="../index.html" class="flex items-center text-2xl font-bold text-gray-800 dark:text-white hover:text-blue-600 transition-colors">
+                <i class="fa-solid fa-mobile-screen-button mr-2 text-blue-600"></i>
+                <span>Phone Shop</span>
+            </a>
+
+            <nav class="hidden lg:flex items-center space-x-6 mx-4">
+                <a href="../index.html" class="font-medium text-gray-700 hover:text-blue-600 dark:text-gray-200 dark:hover:text-blue-400 transition-colors" data-lang="nav_home">Trang chủ</a>
+                <a href="products.html" class="font-medium text-gray-700 hover:text-blue-600 dark:text-gray-200 dark:hover:text-blue-400 transition-colors" data-lang="nav_products">Sản phẩm</a>
+                <a href="promotions.html" class="font-medium text-gray-700 hover:text-blue-600 dark:text-gray-200 dark:hover:text-blue-400 transition-colors" data-lang="nav_promos">Khuyến mãi</a>
+                <a href="services.html" class="font-medium text-gray-700 hover:text-blue-600 dark:text-gray-200 dark:hover:text-blue-400 transition-colors" data-lang="nav_services">Dịch vụ</a>
+            </nav>
+
+            <div class="flex items-center space-x-4">
+                <button id="theme-toggle" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 p-2 rounded-full">
+                    <i class="fa-solid fa-moon text-xl"></i>
+                </button>
+                
+                <!-- Language Selector -->
+                <div class="relative">
+                    <button id="lang-btn" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors focus:outline-none flex items-center p-2 rounded-full">
+                        <i class="fa-solid fa-earth-americas text-xl"></i>
+                    </button>
+                    <div id="lang-dropdown" class="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-md shadow-lg hidden z-50">
+                        <a href="javascript:void(0)" onclick="setLanguage('vi')" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-600">Tiếng Việt</a>
+                        <a href="javascript:void(0)" onclick="setLanguage('en')" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-600">English</a>
+                        <a href="javascript:void(0)" onclick="setLanguage('zh')" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-600">中文 (Tiếng Trung)</a>
+                        <a href="javascript:void(0)" onclick="setLanguage('ko')" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-600">한국어 (Tiếng Hàn)</a>
+                        <a href="javascript:void(0)" onclick="setLanguage('ja')" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-600">日本語 (Tiếng Nhật)</a>
+                        <a href="javascript:void(0)" onclick="setLanguage('ru')" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-600">Русский (Tiếng Nga)</a>
+                    </div>
+                </div>
+
+                <a href="cart.html" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 p-2 rounded-full relative">
+                    <i class="fa-solid fa-cart-shopping text-xl"></i>
+                    <span class="absolute top-0 right-0 inline-flex items-center justify-center px-1.5 py-0.5 text-xs font-bold leading-none text-white transform translate-x-1/4 -translate-y-1/4 bg-red-500 rounded-full hidden">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-12">
+        <div class="max-w-4xl mx-auto bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-8 md:p-12">
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-800 dark:text-white mb-8 text-center" data-lang="warranty_page_title">Chính sách bảo hành</h1>
+            
+            <div class="space-y-8 text-gray-600 dark:text-gray-300 leading-relaxed">
+                <section>
+                    <h2 class="text-xl font-bold text-gray-800 dark:text-white mb-3" data-lang="warranty_period_title">1. Thời hạn bảo hành</h2>
+                    <p data-lang="warranty_period_desc">Tất cả sản phẩm điện thoại, máy tính bảng, laptop mua tại Phone Shop đều được bảo hành chính hãng 12 tháng kể từ ngày kích hoạt hoặc ngày mua hàng (tùy điều kiện nào đến trước).</p>
+                    <ul class="list-disc pl-5 mt-2 space-y-1">
+                        <li data-lang="warranty_period_item1">Phụ kiện đi kèm (cáp, sạc): Bảo hành 6 tháng.</li>
+                        <li data-lang="warranty_period_item2">Pin: Bảo hành 12 tháng hoặc theo tiêu chuẩn của hãng.</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2 class="text-xl font-bold text-gray-800 dark:text-white mb-3" data-lang="warranty_condition_title">2. Điều kiện bảo hành</h2>
+                    <p class="mb-2" data-lang="warranty_condition_desc">Sản phẩm sẽ được bảo hành miễn phí nếu đáp ứng các điều kiện sau:</p>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li data-lang="warranty_condition_item1">Sản phẩm còn trong thời hạn bảo hành.</li>
+                        <li data-lang="warranty_condition_item2">Hư hỏng do lỗi kỹ thuật của nhà sản xuất.</li>
+                        <li data-lang="warranty_condition_item3">Sản phẩm còn nguyên tem bảo hành (nếu có), số IMEI/Serial nguyên vẹn.</li>
+                        <li data-lang="warranty_condition_item4">Không có dấu hiệu cạy mở, sửa chữa bên ngoài hệ thống ủy quyền.</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2 class="text-xl font-bold text-gray-800 dark:text-white mb-3" data-lang="warranty_reject_title">3. Từ chối bảo hành</h2>
+                    <p class="mb-2" data-lang="warranty_reject_desc">Chúng tôi xin phép từ chối bảo hành trong các trường hợp:</p>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li data-lang="warranty_reject_item1">Sản phẩm bị rơi vỡ, va đập, móp méo, biến dạng.</li>
+                        <li data-lang="warranty_reject_item2">Sản phẩm bị vào nước hoặc các chất lỏng khác.</li>
+                        <li data-lang="warranty_reject_item3">Hư hỏng do thiên tai, hỏa hoạn, sét đánh.</li>
+                        <li data-lang="warranty_reject_item4">Sử dụng sai điện áp quy định hoặc phụ kiện không chính hãng gây chập cháy.</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2 class="text-xl font-bold text-gray-800 dark:text-white mb-3" data-lang="return_policy_title">4. Chính sách đổi trả</h2>
+                    <p data-lang="return_policy_desc">Trong vòng 30 ngày đầu tiên, nếu sản phẩm phát sinh lỗi phần cứng từ nhà sản xuất, khách hàng sẽ được đổi sản phẩm mới tương đương (cùng mẫu, cùng màu, cùng dung lượng). Nếu không còn sản phẩm tương đương, chúng tôi sẽ hoàn tiền 100%.</p>
+                </section>
+
+                <section>
+                    <h2 class="text-xl font-bold text-gray-800 dark:text-white mb-3" data-lang="warranty_center_title">5. Trung tâm bảo hành</h2>
+                    <p data-lang="warranty_center_desc">Quý khách có thể mang sản phẩm đến bất kỳ cửa hàng nào thuộc hệ thống Phone Shop hoặc gửi trực tiếp về trung tâm bảo hành chính hãng của thiết bị.</p>
+                </section>
+            </div>
+            
+            <div class="mt-12 pt-8 border-t border-gray-200 dark:border-gray-700 text-center">
+                <p class="text-sm text-gray-500 dark:text-gray-400" data-lang="last_updated">Cập nhật lần cuối: 20/05/2024</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 mt-12 pt-10 pb-6">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="text-lg font-bold text-gray-800 dark:text-white mb-4 flex items-center">
+                        <i class="fa-solid fa-mobile-screen-button mr-2 text-blue-600"></i> Phone Shop
+                    </h3>
+                    <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed" data-lang="footer_desc">
+                        Hệ thống bán lẻ điện thoại, máy tính bảng, laptop chính hãng với giá tốt nhất và dịch vụ chuyên nghiệp.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-gray-800 dark:text-white mb-4" data-lang="footer_about">Về chúng tôi</h4>
+                    <ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400">
+                        <li><a href="about.html" class="hover:text-blue-600" data-lang="footer_about_us">Giới thiệu</a></li>
+                        <li><a href="careers.html" class="hover:text-blue-600" data-lang="footer_careers">Tuyển dụng</a></li>
+                        <li><a href="news.html" class="hover:text-blue-600" data-lang="footer_news">Tin tức</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-gray-800 dark:text-white mb-4" data-lang="footer_support">Hỗ trợ khách hàng</h4>
+                    <ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400">
+                        <li><a href="guide.html" class="hover:text-blue-600" data-lang="footer_guide">Hướng dẫn mua hàng</a></li>
+                        <li><a href="warranty.html" class="hover:text-blue-600 font-medium text-blue-600" data-lang="footer_warranty">Chính sách bảo hành</a></li>
+                        <li><a href="privacy.html" class="hover:text-blue-600" data-lang="footer_privacy">Chính sách bảo mật</a></li>
+                        
+                </div>
+                <div>
+                    <h4 class="font-bold text-gray-800 dark:text-white mb-4" data-lang="footer_contact">Liên hệ</h4>
+                    <ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400">
+                        <li><i class="fa-solid fa-location-dot mr-2"></i> <span data-lang="footer_address">123 Đường ABC, TP.HCM</span></li>
+                        <li><i class="fa-solid fa-phone mr-2"></i> 1900 1234</li>
+                        <li><i class="fa-solid fa-envelope mr-2"></i> support@phoneshop.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-200 dark:border-gray-700 pt-6 text-center text-sm text-gray-500 dark:text-gray-400">
+                &copy; 2024 Phone Shop. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/warranty.js"></script>
+</body>
+</html>

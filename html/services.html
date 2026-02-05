@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dịch vụ & Hỗ trợ - Phone Shop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        gray: { 50: '#f9fafb', 100: '#f3f4f6', 200: '#e5e7eb', 300: '#d1d5db', 400: '#9ca3af', 500: '#6b7280', 600: '#4b5563', 700: '#374151', 800: '#1f2937', 900: '#111827' }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 font-sans antialiased dark:bg-gray-900 dark:text-gray-100 transition-colors duration-300">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm dark:bg-gray-800 dark:border-gray-700">
+        <div class="container mx-auto px-4 h-16 flex items-center justify-between">
+            <a href="../index.html" class="flex items-center text-2xl font-bold text-gray-800 dark:text-white hover:text-blue-600 transition-colors">
+                <i class="fa-solid fa-mobile-screen-button mr-2 text-blue-600"></i>
+                <span>Phone Shop</span>
+            </a>
+
+            <nav class="hidden lg:flex items-center space-x-6 mx-4">
+                <a href="../index.html" class="font-medium text-gray-700 hover:text-blue-600 dark:text-gray-200 dark:hover:text-blue-400 transition-colors" data-lang="nav_home">Trang chủ</a>
+                <a href="products.html" class="font-medium text-gray-700 hover:text-blue-600 dark:text-gray-200 dark:hover:text-blue-400 transition-colors" data-lang="nav_products">Sản phẩm</a>
+                <a href="promotions.html" class="font-medium text-gray-700 hover:text-blue-600 dark:text-gray-200 dark:hover:text-blue-400 transition-colors" data-lang="nav_promos">Khuyến mãi</a>
+                <a href="services.html" class="font-medium text-blue-600 dark:text-blue-400 transition-colors" data-lang="nav_services">Dịch vụ</a>
+            </nav>
+
+            <div class="flex items-center space-x-4">
+                <button id="theme-toggle" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 p-2 rounded-full">
+                    <i class="fa-solid fa-moon text-xl"></i>
+                </button>
+                
+                <!-- Language Selector -->
+                <div class="relative">
+                    <button id="lang-btn" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors focus:outline-none flex items-center p-2 rounded-full">
+                        <i class="fa-solid fa-earth-americas text-xl"></i>
+                    </button>
+                    <div id="lang-dropdown" class="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-md shadow-lg hidden z-50">
+                        <a href="javascript:void(0)" onclick="setLanguage('vi')" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-600">Tiếng Việt</a>
+                        <a href="javascript:void(0)" onclick="setLanguage('en')" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-600">English</a>
+                        <a href="javascript:void(0)" onclick="setLanguage('zh')" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-600">中文 (Tiếng Trung)</a>
+                        <a href="javascript:void(0)" onclick="setLanguage('ko')" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-600">한국어 (Tiếng Hàn)</a>
+                        <a href="javascript:void(0)" onclick="setLanguage('ja')" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-600">日本語 (Tiếng Nhật)</a>
+                        <a href="javascript:void(0)" onclick="setLanguage('ru')" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-600">Русский (Tiếng Nga)</a>
+                    </div>
+                </div>
+
+                <a href="cart.html" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 p-2 rounded-full relative">
+                    <i class="fa-solid fa-cart-shopping text-xl"></i>
+                    <span class="absolute top-0 right-0 inline-flex items-center justify-center px-1.5 py-0.5 text-xs font-bold leading-none text-white transform translate-x-1/4 -translate-y-1/4 bg-red-500 rounded-full hidden">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Banner -->
+        <div class="relative bg-gradient-to-r from-green-500 to-teal-600 rounded-2xl p-10 mb-12 text-white shadow-lg overflow-hidden text-center md:text-left">
+            <div class="relative z-10 max-w-3xl">
+                <h1 class="text-3xl md:text-4xl font-bold mb-4" data-lang="service_title">Dịch vụ & Hỗ trợ</h1>
+                <p class="text-lg opacity-90 mb-6" data-lang="service_desc">Chúng tôi cam kết mang đến trải nghiệm tốt nhất cho khách hàng với các dịch vụ chuyên nghiệp và tận tâm.</p>
+            </div>
+            <div class="absolute right-0 top-0 bottom-0 w-1/3 bg-white/10 transform skew-x-12 translate-x-10 hidden md:block"></div>
+            <i class="fa-solid fa-headset absolute right-10 bottom-5 text-9xl text-white/20 hidden md:block"></i>
+        </div>
+
+        <!-- Services Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+            <!-- Service 1 -->
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 hover:shadow-md transition-shadow text-center group">
+                <div class="w-16 h-16 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-shield-halved text-3xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-800 dark:text-white mb-2" data-lang="warranty_title">Chính sách bảo hành</h3>
+                <p class="text-gray-600 dark:text-gray-400 text-sm" data-lang="warranty_desc">Bảo hành chính hãng 12 tháng, lỗi 1 đổi 1 trong 30 ngày đầu tiên.</p>
+            </div>
+
+            <!-- Service 2 -->
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 hover:shadow-md transition-shadow text-center group">
+                <div class="w-16 h-16 bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-screwdriver-wrench text-3xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-800 dark:text-white mb-2" data-lang="repair_title">Sửa chữa & Kỹ thuật</h3>
+                <p class="text-gray-600 dark:text-gray-400 text-sm" data-lang="repair_desc">Đội ngũ kỹ thuật viên chuyên nghiệp, linh kiện chính hãng, sửa chữa lấy ngay.</p>
+            </div>
+
+            <!-- Service 3 -->
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 hover:shadow-md transition-shadow text-center group">
+                <div class="w-16 h-16 bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-credit-card text-3xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-800 dark:text-white mb-2" data-lang="installment_title">Trả góp 0%</h3>
+                <p class="text-gray-600 dark:text-gray-400 text-sm" data-lang="installment_desc">Hỗ trợ trả góp qua thẻ tín dụng hoặc công ty tài chính với lãi suất ưu đãi.</p>
+            </div>
+
+            <!-- Service 4 -->
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 hover:shadow-md transition-shadow text-center group">
+                <div class="w-16 h-16 bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-rotate text-3xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-800 dark:text-white mb-2" data-lang="tradein_title">Thu cũ đổi mới</h3>
+                <p class="text-gray-600 dark:text-gray-400 text-sm" data-lang="tradein_desc">Trợ giá lên đời siêu hấp dẫn cho các dòng máy cũ, thủ tục nhanh gọn.</p>
+            </div>
+
+            <!-- Service 5 -->
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 hover:shadow-md transition-shadow text-center group">
+                <div class="w-16 h-16 bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-truck-fast text-3xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-800 dark:text-white mb-2" data-lang="shipping_title">Giao hàng hỏa tốc</h3>
+                <p class="text-gray-600 dark:text-gray-400 text-sm" data-lang="shipping_desc">Giao hàng trong 1h nội thành, miễn phí vận chuyển toàn quốc cho đơn từ 500k.</p>
+            </div>
+
+            <!-- Service 6 -->
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 hover:shadow-md transition-shadow text-center group">
+                <div class="w-16 h-16 bg-teal-100 dark:bg-teal-900/30 text-teal-600 dark:text-teal-400 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-headset text-3xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-800 dark:text-white mb-2" data-lang="support_title">Hỗ trợ 24/7</h3>
+                <p class="text-gray-600 dark:text-gray-400 text-sm" data-lang="support_desc">Tổng đài hỗ trợ giải đáp thắc mắc và khiếu nại của khách hàng mọi lúc mọi nơi.</p>
+            </div>
+        </div>
+
+        <!-- Contact Form Section -->
+        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
+            <div class="grid grid-cols-1 md:grid-cols-2">
+                <div class="p-8 md:p-12">
+                    <h2 class="text-2xl font-bold text-gray-800 dark:text-white mb-6" data-lang="contact_us">Liên hệ với chúng tôi</h2>
+                    <form class="space-y-4">
+                        <div>
+                            <input type="text" id="contact-name" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-white" placeholder="Họ tên của bạn" data-lang-placeholder="name_placeholder">
+                        </div>
+                        <div>
+                            <input type="email" id="contact-email" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-white" placeholder="Email của bạn" data-lang-placeholder="email_placeholder">
+                        </div>
+                        <div>
+                            <textarea id="contact-message" rows="4" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-white" placeholder="Nội dung tin nhắn..." data-lang-placeholder="message_placeholder"></textarea>
+                        </div>
+                        <button type="button" onclick="handleContactSubmit()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-lg transition-colors" data-lang="send_btn">Gửi ngay</button>
+                    </form>
+                </div>
+                <div class="bg-gray-100 dark:bg-gray-700 relative min-h-[300px]">
+                    <!-- Placeholder Map -->
+                    <div class="absolute inset-0 flex items-center justify-center text-gray-400">
+                        <div class="text-center">
+                            <i class="fa-solid fa-map-location-dot text-5xl mb-3"></i>
+                            <p>Bản đồ Google Maps</p>
+                        </div>
+                    </div>
+                    <!-- In real app, embed iframe here -->
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.424682522488!2d106.69848931480076!3d10.77926999231972!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752f38f9ed887b%3A0x14aded8f4359d121!2sIndependence%20Palace!5e0!3m2!1sen!2s!4v1646816468164!5m2!1sen!2s" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" class="absolute inset-0"></iframe>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 mt-12 pt-10 pb-6">
+        <div class="container mx-auto px-4">
+            <div class="text-center text-sm text-gray-500 dark:text-gray-400" data-lang="footer_desc">
+                &copy; 2024 Phone Shop. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/services.js"></script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hồ sơ cá nhân - Phone Shop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        gray: { 50: '#f9fafb', 100: '#f3f4f6', 200: '#e5e7eb', 300: '#d1d5db', 400: '#9ca3af', 500: '#6b7280', 600: '#4b5563', 700: '#374151', 800: '#1f2937', 900: '#111827' }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 font-sans antialiased dark:bg-gray-900 dark:text-gray-100 transition-colors duration-300 min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm dark:bg-gray-800 dark:border-gray-700">
+        <div class="container mx-auto px-4 h-16 flex items-center justify-between">
+            <a href="../index.html" class="flex items-center text-2xl font-bold text-gray-800 dark:text-white hover:text-blue-600 transition-colors">
+                <i class="fa-solid fa-arrow-left mr-2"></i>
+                <span data-lang="back_home">Trang chủ</span>
+            </a>
+            <div class="text-xl font-bold text-gray-800 dark:text-white uppercase tracking-wide hidden md:block" data-lang="profile_title">Hồ sơ cá nhân</div>
+            <div class="flex items-center space-x-4">
+                <!-- Notifications (Mới thêm) -->
+                <div class="relative">
+                    <button id="notif-btn" class="relative text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors focus:outline-none p-2 rounded-full">
+                        <i class="fa-regular fa-bell text-xl"></i>
+                        <span id="notif-count" class="absolute top-0 right-0 inline-flex items-center justify-center px-1.5 py-0.5 text-xs font-bold leading-none text-white transform translate-x-1/4 -translate-y-1/4 bg-red-500 rounded-full hidden">0</span>
+                    </button>
+                    <div id="notif-dropdown" class="absolute right-0 mt-2 w-80 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl shadow-xl hidden z-50 overflow-hidden">
+                        <div class="p-4 border-b border-gray-200 dark:border-gray-700 font-bold text-gray-800 dark:text-white flex justify-between items-center bg-gray-50 dark:bg-gray-700/50">
+                            <span data-lang="notifications">Thông báo</span>
+                            <button onclick="markAllRead()" class="text-xs font-normal text-blue-600 hover:underline" data-lang="mark_all_read">Đọc tất cả</button>
+                        </div>
+                        <div id="notif-list" class="max-h-80 overflow-y-auto custom-scrollbar"></div>
+                        <div id="notif-empty" class="hidden p-6 text-center text-gray-500 dark:text-gray-400 text-sm"><i class="fa-regular fa-bell-slash text-2xl mb-2 block opacity-50"></i><span data-lang="no_notifications">Không có thông báo mới</span></div>
+                    </div>
+                </div>
+
+                <button id="theme-toggle" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 p-2 rounded-full">
+                    <i class="fa-solid fa-moon text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8 flex-1">
+        <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Sidebar -->
+            <div class="md:col-span-1 space-y-6">
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6 text-center">
+                    <div class="relative w-24 h-24 mx-auto mb-4">
+                        <img id="profile-avatar" src="https://ui-avatars.com/api/?name=User&background=random" alt="Avatar" class="w-full h-full rounded-full object-cover border-4 border-gray-100 dark:border-gray-700">
+                        <input type="file" id="avatar-upload" accept="image/*" class="hidden" onchange="handleAvatarUpload(this)">
+                        <button onclick="document.getElementById('avatar-upload').click()" class="absolute bottom-0 right-0 bg-blue-600 text-white p-1.5 rounded-full hover:bg-blue-700 transition-colors shadow-sm">
+                            <i class="fa-solid fa-camera text-xs"></i>
+                        </button>
+                    </div>
+                    <h2 id="profile-name-display" class="text-xl font-bold text-gray-800 dark:text-white mb-1">Nguyễn Văn A</h2>
+                    <p id="profile-email-display" class="text-sm text-gray-500 dark:text-gray-400">nguyenvana@example.com</p>
+                </div>
+                
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
+                    <nav class="flex flex-col">
+                        <button onclick="switchTab('account')" id="nav-account" class="flex items-center px-6 py-3 text-blue-600 bg-blue-50 dark:bg-gray-700 dark:text-blue-400 font-medium border-l-4 border-blue-600 text-left w-full transition-colors">
+                            <i class="fa-regular fa-user w-6"></i> <span data-lang="account_info">Thông tin tài khoản</span>
+                        </button>
+                        <button onclick="switchTab('orders')" id="nav-orders" class="flex items-center px-6 py-3 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors border-l-4 border-transparent text-left w-full">
+                            <i class="fa-solid fa-clock-rotate-left w-6"></i> <span data-lang="order_history">Lịch sử đơn hàng</span>
+                        </button>
+                        <button onclick="switchTab('address')" id="nav-address" class="flex items-center px-6 py-3 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors border-l-4 border-transparent text-left w-full">
+                            <i class="fa-solid fa-address-book w-6"></i> <span data-lang="address_book">Sổ địa chỉ</span>
+                        </button>
+                        <button onclick="switchTab('voucher')" id="nav-voucher" class="flex items-center px-6 py-3 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors border-l-4 border-transparent text-left w-full">
+                            <i class="fa-solid fa-ticket w-6"></i> <span data-lang="voucher_warehouse">Kho Voucher</span>
+                        </button>
+                        <button onclick="handleLogout()" class="flex items-center w-full px-6 py-3 text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors border-l-4 border-transparent text-left">
+                            <i class="fa-solid fa-right-from-bracket w-6"></i> <span data-lang="logout">Đăng xuất</span>
+                        </button>
+                    </nav>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="md:col-span-2">
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6 md:p-8 min-h-[500px]">
+                    
+                    <!-- Tab: Thông tin tài khoản -->
+                    <div id="tab-account">
+                        <h3 class="text-lg font-bold text-gray-800 dark:text-white mb-6 pb-4 border-b border-gray-200 dark:border-gray-700" data-lang="personal_info">Thông tin cá nhân</h3>
+                        <form id="profile-form" onsubmit="handleUpdateProfile(event)" class="space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" data-lang="fullname">Họ và tên</label>
+                                    <input type="text" id="profile-fullname" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-white transition-all">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" data-lang="phone">Số điện thoại</label>
+                                    <input type="tel" id="profile-phone" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-white transition-all">
+                                </div>
+                                <div class="md:col-span-2">
+                                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" data-lang="email">Email</label>
+                                    <input type="email" id="profile-email" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-white transition-all bg-gray-100 dark:bg-gray-600 cursor-not-allowed" readonly>
+                                </div>
+                                <div class="md:col-span-2">
+                                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" data-lang="address">Địa chỉ</label>
+                                    <input type="text" id="profile-address" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-white transition-all">
+                                </div>
+                            </div>
+                            <div class="flex justify-end pt-4">
+                                <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 px-6 rounded-lg transition-all shadow-lg shadow-blue-500/30 transform hover:-translate-y-0.5" data-lang="save_changes">Lưu thay đổi</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Tab: Lịch sử đơn hàng -->
+                    <div id="tab-orders" class="hidden">
+                        <h3 class="text-lg font-bold text-gray-800 dark:text-white mb-6 pb-4 border-b border-gray-200 dark:border-gray-700" data-lang="order_history">Lịch sử đơn hàng</h3>
+                        <div id="orders-container" class="space-y-6">
+                            <!-- JS sẽ render đơn hàng tại đây -->
+                        </div>
+                        <div id="empty-orders" class="hidden text-center py-10">
+                            <div class="w-20 h-20 bg-gray-100 dark:bg-gray-700 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fa-solid fa-box-open text-3xl text-gray-400"></i>
+                            </div>
+                            <p class="text-gray-500 dark:text-gray-400 mb-4">Bạn chưa có đơn hàng nào.</p>
+                            <a href="../index.html" class="text-blue-600 hover:underline font-medium">Mua sắm ngay</a>
+                        </div>
+                    </div>
+
+                    <!-- Tab: Sổ địa chỉ -->
+                    <div id="tab-address" class="hidden">
+                        <div class="flex justify-between items-center mb-6 pb-4 border-b border-gray-200 dark:border-gray-700">
+                            <h3 class="text-lg font-bold text-gray-800 dark:text-white" data-lang="address_book">Sổ địa chỉ</h3>
+                            <button onclick="openAddressModal()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors flex items-center shadow-sm">
+                                <i class="fa-solid fa-plus mr-2"></i> <span data-lang="add_new_address">Thêm địa chỉ mới</span>
+                            </button>
+                        </div>
+                        <div id="address-list" class="space-y-4">
+                            <!-- JS Render -->
+                        </div>
+                    </div>
+
+                    <!-- Tab: Kho Voucher -->
+                    <div id="tab-voucher" class="hidden">
+                        <h3 class="text-lg font-bold text-gray-800 dark:text-white mb-6 pb-4 border-b border-gray-200 dark:border-gray-700" data-lang="voucher_warehouse">Kho Voucher</h3>
+                        <div id="voucher-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- JS Render -->
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 py-6 text-center text-sm text-gray-500 dark:text-gray-400 mt-auto">
+        <span data-lang="footer_desc">&copy; 2024 Phone Shop. All rights reserved.</span>
+    </footer>
+
+    <!-- Address Modal -->
+    <div id="address-modal" class="fixed inset-0 hidden z-50 flex items-center justify-center overflow-y-auto">
+        <div class="absolute inset-0 bg-gray-900 bg-opacity-50 transition-opacity" onclick="closeAddressModal()"></div>
+        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-xl w-full max-w-md mx-4 transform transition-all relative z-10">
+            <div class="flex justify-between items-center p-5 border-b border-gray-200 dark:border-gray-700">
+                <h3 class="text-lg font-bold text-gray-800 dark:text-white" id="address-modal-title" data-lang="modal_add_address">Thêm địa chỉ mới</h3>
+                <button onclick="closeAddressModal()" class="text-gray-400 hover:text-gray-600 focus:outline-none">
+                    <i class="fa-solid fa-times text-xl"></i>
+                </button>
+            </div>
+            <form onsubmit="saveAddress(event)" class="p-6 space-y-4">
+                <input type="hidden" id="addr-id">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" data-lang="fullname">Họ và tên</label>
+                    <input type="text" id="addr-name" required class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-white transition-all">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" data-lang="phone">Số điện thoại</label>
+                    <input type="tel" id="addr-phone" required class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-white transition-all">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" data-lang="email">Email</label>
+                    <input type="email" id="addr-email" required class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-white transition-all">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" data-lang="address">Địa chỉ</label>
+                    <textarea id="addr-detail" required rows="2" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-white transition-all"></textarea>
+                </div>
+                <div class="flex items-center">
+                    <input type="checkbox" id="addr-default" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded cursor-pointer">
+                    <label for="addr-default" class="ml-2 block text-sm text-gray-900 dark:text-gray-300 cursor-pointer" data-lang="set_default">Đặt làm mặc định</label>
+                </div>
+                <div class="flex justify-end pt-4 space-x-3">
+                    <button type="button" onclick="closeAddressModal()" class="px-4 py-2 text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-700 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors font-medium" data-lang="cancel">Hủy</button>
+                    <button type="submit" class="px-4 py-2 text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition-colors font-medium" data-lang="save">Lưu</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Order Detail Modal (Mới thêm) -->
+    <div id="order-detail-modal" class="fixed inset-0 hidden z-50 flex items-center justify-center overflow-y-auto">
+        <div class="absolute inset-0 bg-gray-900 bg-opacity-50 transition-opacity" onclick="closeOrderModal()"></div>
+        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-xl w-full max-w-2xl mx-4 transform transition-all relative z-10 my-8">
+            <div class="flex justify-between items-center p-5 border-b border-gray-200 dark:border-gray-700">
+                <h3 class="text-lg font-bold text-gray-800 dark:text-white" data-lang="order_details">Chi tiết đơn hàng</h3>
+                <button onclick="closeOrderModal()" class="text-gray-400 hover:text-gray-600 focus:outline-none">
+                    <i class="fa-solid fa-times text-xl"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-6 max-h-[70vh] overflow-y-auto custom-scrollbar">
+                <!-- Order Info -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm bg-gray-50 dark:bg-gray-700/50 p-4 rounded-lg">
+                    <div>
+                        <p class="text-gray-500 dark:text-gray-400" data-lang="order_id">Mã đơn hàng</p>
+                        <p class="font-bold text-gray-800 dark:text-white" id="modal-order-id"></p>
+                    </div>
+                    <div>
+                        <p class="text-gray-500 dark:text-gray-400" data-lang="date">Ngày đặt</p>
+                        <p class="font-bold text-gray-800 dark:text-white" id="modal-order-date"></p>
+                    </div>
+                    <div class="md:col-span-2">
+                        <p class="text-gray-500 dark:text-gray-400" data-lang="status">Trạng thái</p>
+                        <span id="modal-order-status" class="font-bold text-blue-600"></span>
+                    </div>
+                </div>
+
+                <!-- Customer Info -->
+                <div class="border-t border-gray-200 dark:border-gray-700 pt-4">
+                    <h4 class="font-bold text-gray-800 dark:text-white mb-2 flex items-center"><i class="fa-solid fa-user mr-2 text-gray-400"></i> <span data-lang="customer_info">Thông tin khách hàng</span></h4>
+                    <p class="text-sm text-gray-600 dark:text-gray-300"><span id="modal-customer-name" class="font-medium"></span> - <span id="modal-customer-phone"></span></p>
+                    <p class="text-sm text-gray-600 dark:text-gray-300 mt-1" id="modal-customer-address"></p>
+                </div>
+
+                <!-- Items -->
+                <div class="border-t border-gray-200 dark:border-gray-700 pt-4">
+                    <h4 class="font-bold text-gray-800 dark:text-white mb-2 flex items-center"><i class="fa-solid fa-box mr-2 text-gray-400"></i> <span data-lang="items">Sản phẩm</span></h4>
+                    <div id="modal-order-items" class="space-y-2">
+                        <!-- JS Render -->
+                    </div>
+                </div>
+                
+                <!-- Total -->
+                <div class="border-t border-gray-200 dark:border-gray-700 pt-4 flex justify-between items-center">
+                    <span class="font-bold text-gray-800 dark:text-white text-lg" data-lang="total">Tổng cộng</span>
+                    <span class="text-2xl font-bold text-blue-600" id="modal-order-total"></span>
+                </div>
+            </div>
+            <div class="p-4 border-t border-gray-200 dark:border-gray-700 text-right bg-gray-50 dark:bg-gray-800 rounded-b-xl flex justify-end space-x-3">
+                <button id="modal-buy-again-btn" class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg transition-colors font-medium shadow-sm flex items-center"><i class="fa-solid fa-rotate-left mr-2"></i> <span data-lang="buy_again">Mua lại</span></button>
+                <button onclick="closeOrderModal()" class="px-6 py-2 bg-gray-200 hover:bg-gray-300 text-gray-700 dark:bg-gray-700 dark:text-gray-300 rounded-lg transition-colors font-medium shadow-sm" data-lang="close">Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/profile.js"></script>
+</body>
+</html>

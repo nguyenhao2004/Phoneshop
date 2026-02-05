@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giỏ hàng - Phone Shop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        gray: { 50: '#f9fafb', 100: '#f3f4f6', 200: '#e5e7eb', 300: '#d1d5db', 400: '#9ca3af', 500: '#6b7280', 600: '#4b5563', 700: '#374151', 800: '#1f2937', 900: '#111827' }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 font-sans antialiased dark:bg-gray-900 dark:text-gray-100 transition-colors duration-300">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm dark:bg-gray-800 dark:border-gray-700">
+        <div class="container mx-auto px-4 h-16 flex items-center justify-between">
+            <a href="../index.html" class="flex items-center text-2xl font-bold text-gray-800 dark:text-white hover:text-blue-600 transition-colors">
+                <i class="fa-solid fa-arrow-left mr-2"></i>
+                <span data-lang="continue_shopping">Tiếp tục mua sắm</span>
+            </a>
+            <div class="flex items-center space-x-4">
+                <button id="theme-toggle" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 p-2 rounded-full">
+                    <i class="fa-solid fa-moon text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <h1 class="text-2xl font-bold text-gray-800 dark:text-white mb-6" data-lang="your_cart">Giỏ hàng của bạn</h1>
+
+        <div class="flex flex-col lg:flex-row gap-8">
+            <!-- Cart Items -->
+            <div class="flex-1">
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-gray-50 dark:bg-gray-700 text-gray-600 dark:text-gray-300 text-sm uppercase tracking-wider border-b border-gray-200 dark:border-gray-600">
+                                    <th class="px-6 py-4 font-medium" data-lang="product">Sản phẩm</th>
+                                    <th class="px-6 py-4 font-medium text-center" data-lang="quantity">Số lượng</th>
+                                    <th class="px-6 py-4 font-medium text-right" data-lang="subtotal">Thành tiền</th>
+                                    <th class="px-6 py-4 font-medium text-center" data-lang="table_action">Hành động</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cart-items-body" class="divide-y divide-gray-200 dark:divide-gray-700 text-sm text-gray-700 dark:text-gray-300">
+                                <!-- JS Render Items -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div id="cart-empty-msg" class="hidden p-8 text-center text-gray-500 dark:text-gray-400">
+                        <i class="fa-solid fa-cart-arrow-down text-4xl mb-3"></i>
+                        <p data-lang="cart_empty">Giỏ hàng của bạn đang trống.</p>
+                        <a href="../index.html" class="text-blue-600 hover:underline mt-2 inline-block" data-lang="shop_now">Mua sắm ngay</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Summary -->
+            <div class="w-full lg:w-96">
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6 sticky top-24">
+                    <h2 class="text-lg font-bold text-gray-800 dark:text-white mb-4" data-lang="order_summary">Tổng quan đơn hàng</h2>
+                    
+                    <div class="space-y-3 mb-6 border-b border-gray-200 dark:border-gray-700 pb-6">
+                        <div class="flex justify-between text-gray-600 dark:text-gray-400">
+                            <span data-lang="provisional">Tạm tính</span>
+                            <span id="cart-subtotal">0đ</span>
+                        </div>
+                        <div class="flex justify-between text-gray-600 dark:text-gray-400">
+                            <span data-lang="discount">Giảm giá</span>
+                            <span id="cart-discount">0đ</span>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center mb-6">
+                        <span class="text-lg font-bold text-gray-800 dark:text-white" data-lang="total">Tổng cộng</span>
+                        <span id="cart-total" class="text-xl font-bold text-blue-600">0đ</span>
+                    </div>
+
+                    <button onclick="window.location.href='checkout.html'" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-lg transition-colors shadow-lg shadow-blue-500/30" data-lang="checkout">Thanh toán</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Edit Item Modal -->
+    <div id="edit-modal" class="fixed inset-0 hidden z-50 flex items-center justify-center overflow-y-auto">
+        <div class="absolute inset-0 bg-gray-900 bg-opacity-50 transition-opacity" onclick="closeEditModal()"></div>
+        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-xl w-full max-w-md mx-4 transform transition-all relative z-10">
+            <div class="flex justify-between items-center p-5 border-b border-gray-200 dark:border-gray-700">
+                <h3 class="text-lg font-bold text-gray-800 dark:text-white" data-lang="update_item">Cập nhật sản phẩm</h3>
+                <button onclick="closeEditModal()" class="text-gray-400 hover:text-gray-600 focus:outline-none">
+                    <i class="fa-solid fa-times text-xl"></i>
+                </button>
+            </div>
+            <div class="p-6">
+                <div class="flex items-center mb-4">
+                    <img id="edit-img-preview" src="" class="w-16 h-16 object-cover rounded-md border border-gray-200 dark:border-gray-600 mr-4">
+                    <h4 id="edit-item-name" class="font-medium text-gray-800 dark:text-white"></h4>
+                </div>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3" data-lang="select_color">Chọn màu sắc:</label>
+                <div id="edit-color-options" class="flex flex-wrap gap-3">
+                    <!-- JS Render Colors -->
+                </div>
+            </div>
+            <div class="flex justify-end items-center p-5 border-t border-gray-200 dark:border-gray-700 space-x-3">
+                <button onclick="closeEditModal()" class="px-4 py-2 text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-700 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors font-medium" data-lang="cancel">Hủy</button>
+                <button onclick="saveCartItem()" class="px-4 py-2 text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition-colors font-medium" data-lang="save">Lưu thay đổi</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/cart.js"></script>
+</body>
+</html>

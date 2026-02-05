@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tuyển dụng - Phone Shop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        gray: { 50: '#f9fafb', 100: '#f3f4f6', 200: '#e5e7eb', 300: '#d1d5db', 400: '#9ca3af', 500: '#6b7280', 600: '#4b5563', 700: '#374151', 800: '#1f2937', 900: '#111827' }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 font-sans antialiased dark:bg-gray-900 dark:text-gray-100 transition-colors duration-300">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm dark:bg-gray-800 dark:border-gray-700">
+        <div class="container mx-auto px-4 h-16 flex items-center justify-between">
+            <a href="../index.html" class="flex items-center text-2xl font-bold text-gray-800 dark:text-white hover:text-blue-600 transition-colors">
+                <i class="fa-solid fa-mobile-screen-button mr-2 text-blue-600"></i>
+                <span>Phone Shop</span>
+            </a>
+
+            <nav class="hidden lg:flex items-center space-x-6 mx-4">
+                <a href="../index.html" class="font-medium text-gray-700 hover:text-blue-600 dark:text-gray-200 dark:hover:text-blue-400 transition-colors" data-lang="nav_home">Trang chủ</a>
+                <a href="products.html" class="font-medium text-gray-700 hover:text-blue-600 dark:text-gray-200 dark:hover:text-blue-400 transition-colors" data-lang="nav_products">Sản phẩm</a>
+                <a href="promotions.html" class="font-medium text-gray-700 hover:text-blue-600 dark:text-gray-200 dark:hover:text-blue-400 transition-colors" data-lang="nav_promos">Khuyến mãi</a>
+                <a href="services.html" class="font-medium text-gray-700 hover:text-blue-600 dark:text-gray-200 dark:hover:text-blue-400 transition-colors" data-lang="nav_services">Dịch vụ</a>
+            </nav>
+
+            <div class="flex items-center space-x-4">
+                <button id="theme-toggle" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 p-2 rounded-full">
+                    <i class="fa-solid fa-moon text-xl"></i>
+                </button>
+                
+                <!-- Language Selector -->
+                <div class="relative">
+                    <button id="lang-btn" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors focus:outline-none flex items-center p-2 rounded-full">
+                        <i class="fa-solid fa-earth-americas text-xl"></i>
+                    </button>
+                    <div id="lang-dropdown" class="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-md shadow-lg hidden z-50">
+                        <a href="javascript:void(0)" onclick="setLanguage('vi')" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-600">Tiếng Việt</a>
+                        <a href="javascript:void(0)" onclick="setLanguage('en')" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-600">English</a>
+                        <a href="javascript:void(0)" onclick="setLanguage('zh')" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-600">中文 (Tiếng Trung)</a>
+                        <a href="javascript:void(0)" onclick="setLanguage('ko')" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-600">한국어 (Tiếng Hàn)</a>
+                        <a href="javascript:void(0)" onclick="setLanguage('ja')" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-600">日本語 (Tiếng Nhật)</a>
+                        <a href="javascript:void(0)" onclick="setLanguage('ru')" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-600">Русский (Tiếng Nga)</a>
+                    </div>
+                </div>
+
+                <a href="cart.html" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 p-2 rounded-full relative">
+                    <i class="fa-solid fa-cart-shopping text-xl"></i>
+                    <span class="absolute top-0 right-0 inline-flex items-center justify-center px-1.5 py-0.5 text-xs font-bold leading-none text-white transform translate-x-1/4 -translate-y-1/4 bg-red-500 rounded-full hidden">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Hero Section -->
+        <div class="relative bg-gradient-to-r from-orange-500 to-red-600 rounded-3xl p-12 mb-16 text-white shadow-xl overflow-hidden text-center">
+            <div class="relative z-10 max-w-3xl mx-auto">
+                <h1 class="text-4xl md:text-5xl font-bold mb-6" data-lang="careers_title">Gia nhập đội ngũ Phone Shop</h1>
+                <p class="text-lg opacity-90 leading-relaxed mb-8" data-lang="careers_desc">
+                    Cùng chúng tôi xây dựng tương lai của ngành bán lẻ công nghệ. Môi trường làm việc chuyên nghiệp, năng động và đầy cơ hội thăng tiến.
+                </p>
+                <a href="#open-positions" class="bg-white text-orange-600 px-8 py-3 rounded-full font-bold hover:bg-gray-100 transition-colors shadow-md inline-block" data-lang="view_jobs">Xem vị trí tuyển dụng</a>
+            </div>
+            <div class="absolute top-0 left-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+        </div>
+
+        <!-- Benefits -->
+        <div class="mb-20">
+            <h2 class="text-3xl font-bold text-gray-800 dark:text-white mb-10 text-center" data-lang="benefits_title">Tại sao chọn chúng tôi?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-xl border border-gray-100 dark:border-gray-700 shadow-sm hover:-translate-y-1 transition-transform duration-300 text-center">
+                    <div class="w-16 h-16 bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fa-solid fa-money-bill-wave text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 dark:text-white mb-2" data-lang="benefit_1_title">Thu nhập hấp dẫn</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm" data-lang="benefit_1_desc">Lương thưởng cạnh tranh, thưởng doanh số, thưởng tháng 13 và các dịp lễ tết.</p>
+                </div>
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-xl border border-gray-100 dark:border-gray-700 shadow-sm hover:-translate-y-1 transition-transform duration-300 text-center">
+                    <div class="w-16 h-16 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fa-solid fa-graduation-cap text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 dark:text-white mb-2" data-lang="benefit_2_title">Đào tạo chuyên sâu</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm" data-lang="benefit_2_desc">Được tham gia các khóa đào tạo kỹ năng mềm và kiến thức chuyên môn định kỳ.</p>
+                </div>
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-xl border border-gray-100 dark:border-gray-700 shadow-sm hover:-translate-y-1 transition-transform duration-300 text-center">
+                    <div class="w-16 h-16 bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fa-solid fa-chart-line text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 dark:text-white mb-2" data-lang="benefit_3_title">Cơ hội thăng tiến</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm" data-lang="benefit_3_desc">Lộ trình thăng tiến rõ ràng, minh bạch. Ưu tiên bổ nhiệm nhân sự nội bộ.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Open Positions -->
+        <div id="open-positions" class="mb-16">
+            <h2 class="text-3xl font-bold text-gray-800 dark:text-white mb-10 text-center" data-lang="jobs_title">Vị trí đang tuyển</h2>
+            <div id="jobs-list" class="space-y-4 max-w-4xl mx-auto">
+                <!-- JS Render Jobs -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 mt-12 pt-10 pb-6">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="text-lg font-bold text-gray-800 dark:text-white mb-4 flex items-center">
+                        <i class="fa-solid fa-mobile-screen-button mr-2 text-blue-600"></i> Phone Shop
+                    </h3>
+                    <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed" data-lang="footer_desc">
+                        Hệ thống bán lẻ điện thoại, máy tính bảng, laptop chính hãng với giá tốt nhất và dịch vụ chuyên nghiệp.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-gray-800 dark:text-white mb-4" data-lang="footer_about">Về chúng tôi</h4>
+                    <ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400">
+                        <li><a href="about.html" class="hover:text-blue-600" data-lang="footer_about_us">Giới thiệu</a></li>
+                        <li><a href="careers.html" class="hover:text-blue-600 font-medium text-blue-600" data-lang="footer_careers">Tuyển dụng</a></li>
+                        <li><a href="news.html" class="hover:text-blue-600" data-lang="footer_news">Tin tức</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-gray-800 dark:text-white mb-4" data-lang="footer_support">Hỗ trợ khách hàng</h4>
+                    <ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400">
+                        <li><a href="guide.html" class="hover:text-blue-600" data-lang="footer_guide">Hướng dẫn mua hàng</a></li>
+                        <li><a href="warranty.html" class="hover:text-blue-600" data-lang="footer_warranty">Chính sách bảo hành</a></li>
+                        <li><a href="tracking.html" class="hover:text-blue-600" data-lang="footer_tracking">Tra cứu đơn hàng</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-gray-800 dark:text-white mb-4" data-lang="footer_contact">Liên hệ</h4>
+                    <ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400">
+                        <li><i class="fa-solid fa-location-dot mr-2"></i> <span data-lang="footer_address">123 Đường ABC, TP.HCM</span></li>
+                        <li><i class="fa-solid fa-phone mr-2"></i> 1900 1234</li>
+                        <li><i class="fa-solid fa-envelope mr-2"></i> support@phoneshop.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-200 dark:border-gray-700 pt-6 text-center text-sm text-gray-500 dark:text-gray-400">
+                &copy; 2024 Phone Shop. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Apply Modal (Redesigned) -->
+    <div id="apply-modal" class="fixed inset-0 hidden z-50 flex items-center justify-center overflow-y-auto px-4 py-6 sm:px-0">
+        <div class="absolute inset-0 bg-gray-900/60 backdrop-blur-sm transition-opacity" onclick="closeApplyModal()"></div>
+        
+        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl w-full max-w-lg transform transition-all relative z-10 flex flex-col max-h-[90vh]">
+            <!-- Header -->
+            <div class="flex justify-between items-center p-6 border-b border-gray-100 dark:border-gray-700">
+                <div>
+                    <h3 class="text-xl font-bold text-gray-800 dark:text-white flex flex-col sm:flex-row sm:items-center gap-1">
+                        <span data-lang="modal_apply_title">Ứng tuyển vị trí</span>
+                        <span class="hidden sm:inline text-gray-400">-</span>
+                        <span id="modal-job-title" class="text-blue-600 dark:text-blue-400"></span>
+                    </h3>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 mt-1" data-lang="modal_apply_desc">Vui lòng điền thông tin bên dưới</p>
+                </div>
+                <button onclick="closeApplyModal()" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Body -->
+            <div class="p-6 overflow-y-auto custom-scrollbar">
+                <form id="apply-form" onsubmit="handleApplySubmit(event)" class="space-y-5">
+                    <input type="hidden" id="apply-job-key">
+                    
+                    <div class="space-y-1.5">
+                        <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300" data-lang="lbl_fullname">Họ và tên</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
+                                <i class="fa-regular fa-user"></i>
+                            </div>
+                            <input type="text" id="apply-name" required class="w-full pl-10 pr-4 py-2.5 border border-gray-200 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 dark:bg-gray-700 dark:text-white transition-all placeholder-gray-400 dark:placeholder-gray-500" placeholder="Nguyen Van A">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div class="space-y-1.5">
+                            <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300" data-lang="lbl_email">Email</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
+                                    <i class="fa-regular fa-envelope"></i>
+                                </div>
+                                <input type="email" id="apply-email" required class="w-full pl-10 pr-4 py-2.5 border border-gray-200 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 dark:bg-gray-700 dark:text-white transition-all placeholder-gray-400 dark:placeholder-gray-500" placeholder="example@mail.com">
+                            </div>
+                        </div>
+                        <div class="space-y-1.5">
+                            <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300" data-lang="lbl_phone">Số điện thoại</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <input type="tel" id="apply-phone" required class="w-full pl-10 pr-4 py-2.5 border border-gray-200 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 dark:bg-gray-700 dark:text-white transition-all placeholder-gray-400 dark:placeholder-gray-500" placeholder="0901234567">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300" data-lang="lbl_cv">CV đính kèm</label>
+                        <div class="relative border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-xl p-6 text-center hover:border-blue-500 dark:hover:border-blue-400 transition-colors bg-gray-50 dark:bg-gray-700/30">
+                            <input type="file" id="apply-cv" accept=".pdf,.doc,.docx" required class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" onchange="document.getElementById('file-name').innerText = this.files[0]?.name || ''; document.getElementById('file-name').classList.remove('hidden');">
+                            <div class="space-y-2">
+                                <i class="fa-solid fa-cloud-arrow-up text-3xl text-gray-400 dark:text-gray-500"></i>
+                                <p class="text-sm text-gray-500 dark:text-gray-400">
+                                    <span class="font-semibold text-blue-600 dark:text-blue-400">Click to upload</span> or drag and drop
+                                </p>
+                                <p class="text-xs text-gray-400 dark:text-gray-500">PDF, DOC, DOCX (Max 5MB)</p>
+                            </div>
+                            <div id="file-name" class="hidden mt-2 text-sm font-medium text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-600 py-1 px-3 rounded-lg inline-block shadow-sm relative z-20"></div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Footer -->
+            <div class="p-6 border-t border-gray-100 dark:border-gray-700 flex justify-end space-x-3 bg-gray-50 dark:bg-gray-800/50 rounded-b-2xl">
+                <button type="button" onclick="closeApplyModal()" class="px-5 py-2.5 text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-600 transition-all font-medium shadow-sm" data-lang="btn_cancel">Hủy</button>
+                <button type="button" onclick="document.getElementById('apply-form').requestSubmit()" class="px-5 py-2.5 text-white bg-blue-600 hover:bg-blue-700 rounded-xl transition-all font-medium shadow-lg shadow-blue-500/30 flex items-center">
+                    <span data-lang="btn_submit">Gửi hồ sơ</span>
+                    <i class="fa-solid fa-paper-plane ml-2 text-sm"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/careers.js"></script>
+</body>
+</html>
